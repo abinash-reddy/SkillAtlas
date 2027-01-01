@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme inline {
+  --color-background: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #fdfcfa;
+  --color-primary: #1e40af;
+  --color-accent: #0d9488;
+  --color-coral: #e15a3a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-foreground: #141926;
+  --color-muted: #5c6478;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --primary: #1e40af;
+  --accent: #0d9488;
+  --coral: #e15a3a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --text: #141926;
+  --muted: #5c6478;
+}
+
+html,
+body {
+  background-color: #f7f5f0;
+  color: #141926;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e4dfd5;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 10px 30px -12px rgba(20, 25, 38, 0.08),
+    0 1px 2px rgba(20, 25, 38, 0.04);
+}
+
+.glass-card-hover {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(30, 64, 175, 0.35);
+  box-shadow:
+    0 20px 38px -14px rgba(30, 64, 175, 0.14),
+    0 4px 10px rgba(13, 148, 136, 0.06);
+}
+
+.gradient-btn {
+  background: linear-gradient(135deg, #1e40af 0%, #0f766e 100%);
+  background-size: 160% 160%;
+  transition:
+    background-position 300ms ease,
+    transform 200ms ease,
+    box-shadow 240ms ease;
+  box-shadow: 0 10px 24px -8px rgba(30, 64, 175, 0.42);
+}
+
+.gradient-btn:hover {
+  background-position: 100% 0%;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -8px rgba(13, 148, 136, 0.45);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #1e40af 0%,
+    #0d9488 35%,
+    #e15a3a 65%,
+    #1e40af 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(30, 64, 175, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(30, 64, 175, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(30, 64, 175, 0);
+  }
+}
+
+.pulse-node {
+  animation: pulseRing 1.9s infinite;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(30, 64, 175, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 148, 136, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* React Flow light overrides */
+.react-flow__controls {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #e4dfd5 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(20, 25, 38, 0.08);
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  color: #141926 !important;
+  border-bottom: 1px solid #e4dfd5 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(30, 64, 175, 0.08) !important;
+}
+
+.react-flow__minimap {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid #e4dfd5 !important;
+  border-radius: 12px !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f0ede6;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbc4b6;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a89f8e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
